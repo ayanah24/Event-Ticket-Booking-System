@@ -1,10 +1,19 @@
 import { z } from 'zod';
 
+const eventCategories = ['concert', 'conference', 'sports', 'theatre'] as const;
+
+const queryDateSchema = z
+  .string()
+  .refine((value) => !Number.isNaN(Date.parse(value)), { message: 'Invalid date format' })
+  .transform((value) => new Date(value));
+
+const queryPriceSchema = z.coerce.number().finite('Price must be a number');
+
 export const createEventSchema = z.object({
   eventCode: z.string().min(1, 'Event code is required').transform((val) => val.trim().toUpperCase()),
   name: z.string().min(1, 'Name is required'),
   venue: z.string().min(1, 'Venue is required'),
-  category: z.enum(['concert', 'conference', 'sports', 'theatre'], {
+  category: z.enum(eventCategories, {
     errorMap: () => ({ message: 'Invalid category' }),
   }),
   dateTime: z.string().refine((val) => !isNaN(Date.parse(val)), {
@@ -18,3 +27,33 @@ export const createEventSchema = z.object({
     .int('Seats available must be an integer')
     .min(0, 'Seats available must be greater than or equal to 0'),
 });
+
+export const searchEventsQuerySchema = z
+  .object({
+    name: z.string().trim().min(1).optional(),
+    venue: z.string().trim().min(1).optional(),
+    category: z.enum(eventCategories, { errorMap: () => ({ message: 'Invalid category' }) }).optional(),
+    startDate: queryDateSchema.optional(),
+    endDate: queryDateSchema.optional(),
+    minPrice: queryPriceSchema.optional(),
+    maxPrice: queryPriceSchema.optional(),
+  })
+  .superRefine((query, context) => {
+    if (query.minPrice !== undefined && query.maxPrice !== undefined && query.minPrice > query.maxPrice) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['minPrice'],
+        message: 'Minimum price cannot exceed maximum price',
+      });
+    }
+
+    if (query.startDate && query.endDate && query.startDate > query.endDate) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['startDate'],
+        message: 'Start date cannot be after end date',
+      });
+    }
+  });
+
+export type SearchEventsQuery = z.infer<typeof searchEventsQuerySchema>;

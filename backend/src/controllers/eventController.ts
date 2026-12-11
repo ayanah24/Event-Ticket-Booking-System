@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { createEventSchema } from '../validators/eventValidator';
+import { createEventSchema, searchEventsQuerySchema } from '../validators/eventValidator';
 import * as eventService from '../services/eventService';
 import { asyncHandler } from '../utils/asyncHandler';
 
@@ -7,4 +7,15 @@ export const createEvent = asyncHandler(async (req: Request, res: Response): Pro
   const validatedData = createEventSchema.parse(req.body);
   const event = await eventService.createEvent(validatedData);
   res.status(201).json({ event, error: null });
+});
+
+export const listEvents = asyncHandler(async (_req: Request, res: Response): Promise<void> => {
+  const events = await eventService.listUpcomingEvents();
+  res.status(200).json({ events, error: null });
+});
+
+export const searchEvents = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+  const query = searchEventsQuerySchema.parse(req.query);
+  const events = await eventService.searchUpcomingEvents(query);
+  res.status(200).json({ events, error: null });
 });
