@@ -28,6 +28,17 @@ export const createEventSchema = z.object({
     .min(0, 'Seats available must be greater than or equal to 0'),
 });
 
+export const updateEventSchema = z.object({
+  eventCode: z.string().min(1).transform((value) => value.trim().toUpperCase()).optional(),
+  name: z.string().trim().min(1).optional(),
+  venue: z.string().trim().min(1).optional(),
+  category: z.enum(eventCategories, { errorMap: () => ({ message: 'Invalid category' }) }).optional(),
+  dateTime: z.string().refine((value) => !Number.isNaN(Date.parse(value)), { message: 'Invalid date format' })
+    .refine((value) => new Date(value) > new Date(), { message: 'Date and time must be in the future' }).optional(),
+  price: z.number().min(0).optional(),
+  seatsAvailable: z.number().int().min(0).optional(),
+}).strict().refine((data) => Object.keys(data).length > 0, { message: 'At least one field is required' });
+
 export const searchEventsQuerySchema = z
   .object({
     name: z.string().trim().min(1).optional(),
