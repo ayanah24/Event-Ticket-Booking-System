@@ -1,13 +1,17 @@
 import { Request, Response, NextFunction } from 'express';
 import { verifyToken } from '../utils/jwt';
 import { User } from '../models/User';
+import { AppError } from '../utils/AppError';
 
+/**
+ * Middleware to authenticate requests via Bearer JWT.
+ * Attaches the verified user document to req.user.
+ */
 export const authenticate = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    res.status(401).json({ message: 'Authentication required' });
-    return;
+    return next(new AppError('Authentication required', 401));
   }
 
   const token = authHeader.split(' ')[1];
@@ -17,14 +21,12 @@ export const authenticate = async (req: Request, res: Response, next: NextFuncti
     const user = await User.findById(decoded.id);
 
     if (!user) {
-      res.status(401).json({ message: 'User no longer exists' });
-      return;
+      return next(new AppError('User no longer exists', 401));
     }
 
     req.user = user;
     next();
   } catch (error) {
-    res.status(401).json({ message: 'Invalid or expired token' });
-    return;
+    return next(new AppError('Invalid or expired token', 401));
   }
 };

@@ -1,11 +1,20 @@
 import { User } from '../models/User';
 import bcrypt from 'bcrypt';
 import * as jwtUtils from '../utils/jwt';
+import { AppError } from '../utils/AppError';
 
+/**
+ * Creates a new user in the database.
+ * Hashes the user password using bcrypt.
+ *
+ * @param userData - User creation attributes (name, email, password)
+ * @returns Sanitized user object without password
+ * @throws AppError 409 if the email already exists
+ */
 export const createUser = async (userData: any) => {
   const existingUser = await User.findOne({ email: userData.email.toLowerCase() });
   if (existingUser) {
-    throw new Error('Email already exists');
+    throw new AppError('Email already exists', 409);
   }
 
   const hashedPassword = await bcrypt.hash(userData.password, 10);
@@ -25,15 +34,23 @@ export const createUser = async (userData: any) => {
   };
 };
 
+/**
+ * Authenticates a user with email and password.
+ *
+ * @param email - User's email
+ * @param password - Plaintext password to compare
+ * @returns Token and sanitized user info
+ * @throws AppError 401 if credentials do not match
+ */
 export const authenticateUser = async (email: string, password: string) => {
   const user = await User.findOne({ email: email.toLowerCase() });
   if (!user) {
-    throw new Error('Invalid credentials');
+    throw new AppError('Invalid credentials', 401);
   }
 
   const isPasswordValid = await bcrypt.compare(password, user.password);
   if (!isPasswordValid) {
-    throw new Error('Invalid credentials');
+    throw new AppError('Invalid credentials', 401);
   }
 
   const token = jwtUtils.signToken({ id: user._id.toString(), role: user.role });

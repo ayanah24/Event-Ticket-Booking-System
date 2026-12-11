@@ -1,14 +1,16 @@
 import { Request, Response, NextFunction } from 'express';
+import { AppError } from '../utils/AppError';
 
+/**
+ * Middleware to restrict access to users with 'admin' role.
+ */
 export const requireAdmin = (req: Request, res: Response, next: NextFunction): void => {
   if (!req.user) {
-    res.status(401).json({ message: 'Authentication required' });
-    return;
+    return next(new AppError('Authentication required', 401));
   }
 
   if (req.user.role !== 'admin') {
-    res.status(403).json({ message: 'Forbidden: Admin access required' });
-    return;
+    return next(new AppError('Forbidden: Admin access required', 403));
   }
 
   next();
