@@ -1,5 +1,21 @@
 import { Request, Response } from 'express';
+import { registerSchema } from '../validators/authValidator';
+import * as authService from '../services/authService';
 
 export const register = async (req: Request, res: Response): Promise<void> => {
-  res.status(501).send('Not implemented');
+  try {
+    const validatedData = registerSchema.parse(req.body);
+    const user = await authService.createUser(validatedData);
+    res.status(201).json({ user });
+  } catch (error: any) {
+    if (error.name === 'ZodError') {
+      res.status(400).json({ message: 'Invalid input', details: error.errors });
+      return;
+    }
+    if (error.message === 'Email already exists') {
+      res.status(409).json({ message: error.message });
+      return;
+    }
+    res.status(500).json({ message: 'Internal server error' });
+  }
 };
