@@ -11,7 +11,16 @@ export const errorHandler = (
   if (err instanceof AppError) {
     res.status(err.statusCode).json({
       error: { message: err.message },
-      message: err.message, // for backwards-compatibility with tests expecting message
+      message: err.message,
+    });
+    return;
+  }
+
+  if (err.code === 11000) {
+    const message = 'Duplicate key error';
+    res.status(409).json({
+      error: { message },
+      message,
     });
     return;
   }

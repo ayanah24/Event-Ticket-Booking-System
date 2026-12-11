@@ -6,7 +6,7 @@ describe('POST /api/events', () => {
   let adminToken: string;
   let userToken: string;
 
-  beforeAll(async () => {
+  beforeEach(async () => {
     adminToken = (await createUserAndToken('admin')).token;
     userToken = (await createUserAndToken('user')).token;
   });
