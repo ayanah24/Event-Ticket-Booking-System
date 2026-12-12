@@ -53,3 +53,14 @@ export const deleteEvent = async (id: string): Promise<void> => {
   const event = await Event.findByIdAndDelete(id);
   if (!event) throw new AppError('Event not found', 404);
 };
+
+/** Adds seats to an event using atomic increment. */
+export const addSeats = async (id: string, seats: number) => {
+  const event = await Event.findByIdAndUpdate(
+    id,
+    { $inc: { seatsAvailable: seats } },
+    { new: true }
+  );
+  if (!event) throw new AppError('Event not found', 404);
+  return event;
+};

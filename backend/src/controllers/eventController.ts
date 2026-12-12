@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { createEventSchema, searchEventsQuerySchema, updateEventSchema } from '../validators/eventValidator';
+import { addSeatsSchema } from '../validators/addSeatsValidator';
 import * as eventService from '../services/eventService';
 import { asyncHandler } from '../utils/asyncHandler';
 
@@ -23,6 +24,12 @@ export const searchEvents = asyncHandler(async (req: Request, res: Response): Pr
 export const updateEvent = asyncHandler(async (req: Request, res: Response): Promise<void> => {
   const data = updateEventSchema.parse(req.body);
   const event = await eventService.updateEvent(req.params.id, data);
+  res.status(200).json({ event, error: null });
+});
+
+export const addSeats = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+  const { seats } = addSeatsSchema.parse(req.body);
+  const event = await eventService.addSeats(req.params.id, seats);
   res.status(200).json({ event, error: null });
 });
 
