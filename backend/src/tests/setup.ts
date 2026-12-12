@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
+jest.setTimeout(60000);
+
 let mongo: MongoMemoryServer;
 
 beforeAll(async () => {
