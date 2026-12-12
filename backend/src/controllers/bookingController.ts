@@ -31,3 +31,19 @@ export const getMyBookings = asyncHandler(async (req: Request, res: Response) =>
     bookings,
   });
 });
+
+/**
+ * Handles cancelling a booking.
+ */
+export const cancelBooking = asyncHandler(async (req: Request, res: Response) => {
+  const { id: bookingId } = req.params;
+  const userId = req.user!.id;
+
+  const booking = await bookingService.cancelBooking(bookingId, userId);
+
+  res.status(200).json({
+    status: 'success',
+    message: 'Booking cancelled successfully',
+    booking,
+  });
+});
