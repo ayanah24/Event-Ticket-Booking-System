@@ -15,6 +15,11 @@ export const listEvents = asyncHandler(async (_req: Request, res: Response): Pro
   res.status(200).json({ events, error: null });
 });
 
+export const getEvent = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+  const event = await eventService.getEventById(req.params.id);
+  res.status(200).json({ event, error: null });
+});
+
 export const searchEvents = asyncHandler(async (req: Request, res: Response): Promise<void> => {
   const query = searchEventsQuerySchema.parse(req.query);
   const events = await eventService.searchUpcomingEvents(query);

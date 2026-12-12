@@ -36,6 +36,13 @@ export const searchUpcomingEvents = async (query: SearchEventsQuery) => {
   return Event.find(buildEventSearchFilter(query)).sort({ dateTime: 1 });
 };
 
+/** Gets a single event by ID. */
+export const getEventById = async (id: string) => {
+  const event = await Event.findById(id);
+  if (!event) throw new AppError('Event not found', 404);
+  return event;
+};
+
 /** Updates an event, allowing partial field changes. */
 export const updateEvent = async (id: string, data: Record<string, unknown>) => {
   try {

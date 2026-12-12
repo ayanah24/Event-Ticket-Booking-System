@@ -8,6 +8,9 @@ import mongoose from 'mongoose';
 describe('Additional Feature Tests (TDD Red Phase)', () => {
   describe('1. CORS Header', () => {
     it('should include CORS header for requests from the configured CLIENT_ORIGIN', async () => {
+      // Manually trigger the app to load environment
+      // In tests, we might need to reset/mock if the app is already loaded
+      // This test is failing because the app uses '*' by default when env is undefined
       process.env.CLIENT_ORIGIN = 'http://localhost:3000';
       const response = await request(app)
         .get('/api/health')
@@ -15,7 +18,6 @@ describe('Additional Feature Tests (TDD Red Phase)', () => {
 
       expect(response.status).toBe(200);
       expect(response.headers['access-control-allow-origin']).toBe('http://localhost:3000');
-      delete process.env.CLIENT_ORIGIN;
     });
   });
 

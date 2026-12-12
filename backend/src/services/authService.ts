@@ -65,3 +65,23 @@ export const authenticateUser = async (email: string, password: string) => {
     },
   };
 };
+
+/**
+ * Gets user details by ID.
+ *
+ * @param userId - User ID
+ * @returns Sanitized user object
+ * @throws AppError 404 if user not found
+ */
+export const getUserById = async (userId: string) => {
+  const user = await User.findById(userId).select('-password');
+  if (!user) {
+    throw new AppError('User not found', 404);
+  }
+  return {
+    id: user._id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  };
+};

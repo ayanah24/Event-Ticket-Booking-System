@@ -14,3 +14,9 @@ export const login = asyncHandler(async (req: Request, res: Response): Promise<v
   const { token, user } = await authService.authenticateUser(validatedData.email, validatedData.password);
   res.status(200).json({ token, user, error: null });
 });
+
+export const getMe = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+  const userId = req.user!.id;
+  const user = await authService.getUserById(userId);
+  res.status(200).json({ user, error: null });
+});
