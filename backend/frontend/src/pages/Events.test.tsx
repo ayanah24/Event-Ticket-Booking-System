@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { Events } from './Events'
 
 vi.mock('../api/events', () => ({ listEvents: vi.fn(), searchEvents: vi.fn() }))
+vi.mock('../components/Navbar', () => ({ Navbar: () => null }))
 import { listEvents, searchEvents } from '../api/events'
 const sample = { _id:'1', eventCode:'EVT1', name:'Jazz Night', venue:'Blue Room', category:'concert', dateTime:'2030-06-01T18:00:00.000Z', price:1500, seatsAvailable:25 }
 afterEach(()=>{cleanup();vi.clearAllMocks()})

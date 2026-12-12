@@ -1,0 +1,13 @@
+import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom'
+import { Toaster } from 'react-hot-toast'
+import { AuthProvider } from './auth/AuthContext'
+import { ErrorBoundary } from './components/ErrorBoundary'
+import { ProtectedRoute } from './components/ProtectedRoute'
+import { AdminRoute } from './components/AdminRoute'
+import { Login } from './pages/Login'
+import { Register } from './pages/Register'
+import { MyBookings } from './pages/MyBookings'
+import { Events } from './pages/Events'
+import { Admin } from './pages/Admin'
+import { NotFound } from './pages/NotFound'
+export default function App(){return <ErrorBoundary><BrowserRouter><AuthProvider><Toaster position="top-right" toastOptions={{className:'toast-style',duration:3500}}/><Routes><Route path="/" element={<Navigate to="/events" replace/>}/><Route path="/login" element={<Login/>}/><Route path="/register" element={<Register/>}/><Route path="/events" element={<ProtectedRoute><Events/></ProtectedRoute>}/><Route path="/bookings" element={<ProtectedRoute><MyBookings/></ProtectedRoute>}/><Route path="/admin" element={<AdminRoute><Admin/></AdminRoute>}/><Route path="*" element={<NotFound/>}/></Routes></AuthProvider></BrowserRouter></ErrorBoundary>}

@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, #root { min-height: 100%; margin: 0; width: 100%; }
+  body { overflow-x: hidden; }
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+  }
+}
+
+:focus-visible { outline: 3px solid #f08d55; outline-offset: 3px; }
+button, input, select { font: inherit; }
+.toast-style { border-radius: 14px !important; font-weight: 600 !important; }
+.error-page { min-height: 100vh; display:grid; place-content:center; justify-items:start; padding:24px; }
+.error-page h1 { font-size:clamp(2rem,6vw,4rem); margin:.35em 0; }
+.page-heading,.events-page,.bookings-page,.admin-page { max-width:1200px; width:100%; margin:0 auto; padding:clamp(20px,4vw,48px); }
+.page-heading h1 { font-size:clamp(2rem,5vw,3.8rem); margin:.2em 0; }
+.filter-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:28px 0; }
+.filter-bar label,.admin-form label { display:grid; gap:6px; font-size:.85rem; }
+.filter-bar input,.filter-bar select,.admin-form input,.admin-form select { min-width:0; width:100%; border:1px solid #d6d3d1; border-radius:10px; padding:10px 12px; background:white; }
+.event-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.event-card,.booking-card { min-width:0; padding:22px; border:1px solid #e7e5e4; border-radius:20px; background:#fff; box-shadow:0 8px 30px #2925240a; }
+.event-card h2,.booking-card h2 { overflow-wrap:anywhere; }
+.event-card-top,.event-card-footer,.booking-facts { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.event-card-footer { margin-top:24px; }.event-card-footer div { display:grid; gap:4px; }.low-seats,.field-error { color:#b42318; }
+.category-badge,.state-badge,.status-badge { border-radius:999px; padding:5px 10px; font-size:.75rem; text-transform:capitalize; background:#eee; }
+.category-badge.concert { background:#fce7f3;color:#9d174d }.category-badge.conference{background:#dbeafe;color:#1e40af}.category-badge.sports{background:#dcfce7;color:#166534}.category-badge.theatre{background:#ede9fe;color:#5b21b6}.state-badge.sold{background:#fee2e2;color:#991b1b}
+.modal-backdrop { position:fixed; inset:0; z-index:20; display:grid; place-items:center; background:#0c0a0999; padding:16px; }.modal-card { position:relative; width:min(100%,480px); max-height:90vh; overflow:auto; padding:28px; border-radius:22px; background:white; }.modal-close{position:absolute;right:14px;top:12px}.ticket-controls{display:flex;align-items:center;gap:18px;margin:24px 0}.booking-total{display:flex;justify-content:space-between;font-size:1.25rem}.primary-button,.event-card button,.page-heading button,.admin-form button,.booking-state button{background:#292524;color:white;border:0;border-radius:10px;padding:12px 16px;cursor:pointer}.event-card button:disabled{opacity:.55;cursor:not-allowed}.event-skeleton,.booking-skeleton{height:220px;border-radius:18px;background:linear-gradient(90deg,#eee,#f8f8f8,#eee);animation:pulse 1.3s infinite}.booking-list{display:grid;gap:16px}.booking-facts>div{display:grid;gap:4px}.booking-facts small{color:#78716c}.status-badge.confirmed{background:#dcfce7;color:#166534}.status-badge.cancelled{background:#e7e5e4;color:#57534e}.admin-table-wrap{overflow:auto}.admin-table{width:100%;border-collapse:collapse;background:white}.admin-table th,.admin-table td{text-align:left;padding:14px;border-bottom:1px solid #e7e5e4;white-space:nowrap}.admin-table td small{display:block;color:#78716c}.admin-form{display:grid;gap:12px}.navbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);background:white;border-bottom:1px solid #eee}.nav-links{display:flex;align-items:center;gap:22px}.brand{text-decoration:none;font-weight:800;color:#292524}.brand span{color:#ef8354}.hamburger{display:none}.toast-style{border:1px solid #e7e5e4;box-shadow:0 10px 30px #0002}
+@keyframes pulse{50%{opacity:.55}}
+@media(max-width:900px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.event-grid{grid-template-columns:1fr}.booking-facts{flex-wrap:wrap;justify-content:flex-start}.filter-bar{grid-template-columns:1fr 1fr}.hamburger{display:inline-block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;z-index:10;padding:18px;background:white;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.admin-page .page-heading{padding-inline:0}}
+@media (max-width: 768px) { .auth-shell { min-height:100vh; } .auth-art { min-height:220px; } }
+@media (max-width: 420px) { .auth-panel { padding:24px 18px; } .auth-art { padding:24px 20px; } }

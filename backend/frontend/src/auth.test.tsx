@@ -6,7 +6,7 @@ import { AdminRoute } from './components/AdminRoute'
 import { AuthProvider } from './auth/AuthContext'
 import { Login } from './pages/Login'
 
-vi.mock('./api/auth', () => ({ login: vi.fn() }))
+vi.mock('./api/auth', () => ({ login: vi.fn(), me: vi.fn().mockResolvedValue({ user: { id: 'u', name: 'User', email: 'user@example.com', role: 'user' } }), register: vi.fn() }))
 
 describe('auth UI and route guards', () => {
   it('redirects logged out users from protected routes to login', async () => {
