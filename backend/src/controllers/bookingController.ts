@@ -18,3 +18,16 @@ export const bookEvent = asyncHandler(async (req: Request, res: Response) => {
     booking,
   });
 });
+
+/**
+ * Retrieves bookings for the authenticated user.
+ */
+export const getMyBookings = asyncHandler(async (req: Request, res: Response) => {
+  const userId = req.user!.id;
+  const bookings = await bookingService.getUserBookings(userId);
+
+  res.status(200).json({
+    status: 'success',
+    bookings,
+  });
+});

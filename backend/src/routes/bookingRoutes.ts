@@ -6,5 +6,6 @@ import { validateObjectId } from '../middleware/validateObjectId';
 const router = Router();
 
 router.post('/events/:id/book', authenticate, validateObjectId, bookingController.bookEvent);
+router.get('/bookings/me', authenticate, bookingController.getMyBookings);
 
 export default router;

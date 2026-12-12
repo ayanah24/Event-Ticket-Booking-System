@@ -59,3 +59,27 @@ export const createBooking = async (eventId: string, userId: string, tickets: nu
     throw error;
   }
 };
+
+/**
+ * Retrieves bookings for a specific user, sorted by bookedAt descending,
+ * with populated event summary and computed canCancel flag.
+ */
+export const getUserBookings = async (userId: string) => {
+  const bookings = await Booking.find({ user: userId })
+    .populate('event', 'eventCode name venue dateTime')
+    .sort({ bookedAt: -1 });
+
+  const now = new Date();
+
+  return bookings.map((booking: any) => {
+    const bookingObj = booking.toObject();
+    const event = bookingObj.event;
+    const eventStarted = event && event.dateTime ? new Date(event.dateTime) <= now : true;
+    const canCancel = bookingObj.status === 'confirmed' && !eventStarted;
+
+    return {
+      ...bookingObj,
+      canCancel,
+    };
+  });
+};
