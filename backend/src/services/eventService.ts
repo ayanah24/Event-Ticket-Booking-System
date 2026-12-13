@@ -1,4 +1,5 @@
 import { Event } from '../models/Event';
+import { Booking } from '../models/Booking';
 import { SearchEventsQuery } from '../validators/eventValidator';
 import { AppError } from '../utils/AppError';
 import { buildEventSearchFilter } from '../utils/eventQueryBuilder';
@@ -58,6 +59,11 @@ export const updateEvent = async (id: string, data: Record<string, unknown>) => 
 
 /** Deletes an event by its MongoDB identifier. */
 export const deleteEvent = async (id: string): Promise<void> => {
+  const hasConfirmedBookings = await Booking.exists({ event: id, status: 'confirmed' });
+  if (hasConfirmedBookings) {
+    throw new AppError('Cannot delete event with confirmed bookings', 409);
+  }
+
   const event = await Event.findByIdAndDelete(id);
   if (!event) throw new AppError('Event not found', 404);
 };

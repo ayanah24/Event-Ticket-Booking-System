@@ -2,8 +2,10 @@ import request from 'supertest';
 import app from '../app';
 import { Booking } from '../models/Booking';
 import { Event } from '../models/Event';
+import { User } from '../models/User';
 import { buildEventPayload, createUserAndToken } from './helpers';
 import { createBooking, cancelBooking } from '../services/bookingService';
+import { signToken } from '../utils/jwt';
 
 describe('booking and event edge cases', () => {
   it('keeps a booking price snapshot when an admin raises the event price', async () => {
@@ -145,10 +147,17 @@ describe('booking and event edge cases', () => {
   });
 
   it('allows only one of two users to book the last seat in parallel', async () => {
-    const [userA, userB] = await Promise.all([createUserAndToken('user'), createUserAndToken('user')]);
+    const uniqueSuffix = `${Date.now()}-${Math.random()}`;
+    const users = await Promise.all(['a', 'b'].map((suffix) => User.create({
+      name: `Edge User ${suffix}`,
+      email: `edge-${suffix}-${uniqueSuffix}@example.com`,
+      password: 'password123',
+      role: 'user',
+    })));
+    const tokens = users.map((user) => signToken({ id: user._id.toString(), role: user.role }));
     const event = await Event.create(buildEventPayload({ seatsAvailable: 1 }));
 
-    const responses = await Promise.all([userA, userB].map(({ token }) => request(app)
+    const responses = await Promise.all(tokens.map((token) => request(app)
       .post(`/api/events/${event._id}/book`)
       .set('Authorization', `Bearer ${token}`)
       .send({ tickets: 1 })));
