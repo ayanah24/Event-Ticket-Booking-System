@@ -1,4 +1,4 @@
-import {afterEach,describe,it,expect,vi} from 'vitest'
+import {afterEach,it,expect,vi} from 'vitest'
 import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react'
 import {BookingModal} from '../components/BookingModal'
 import type {Event} from '../api/events'

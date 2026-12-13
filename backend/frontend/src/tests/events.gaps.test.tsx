@@ -1,4 +1,4 @@
-import {afterEach,describe,it,expect,vi} from 'vitest'
+import {afterEach,it,expect,vi} from 'vitest'
 import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
 import {Events} from '../pages/Events'
