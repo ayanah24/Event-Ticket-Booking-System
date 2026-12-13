@@ -27,7 +27,9 @@ app.use(
 app.use(helmet());
 app.use(express.json({ limit: '10kb' }));
 
-const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS || 0);
+const trustProxyHops = process.env.NODE_ENV === 'production'
+  ? 1
+  : Number(process.env.TRUST_PROXY_HOPS || 0);
 if (!Number.isInteger(trustProxyHops) || trustProxyHops < 0) {
   throw new Error('TRUST_PROXY_HOPS must be a non-negative integer');
 }

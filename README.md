@@ -146,7 +146,7 @@ Set these values in `backend/.env` (the checked-in example contains placeholders
 | `JWT_SECRET` | Signing key; at least 32 characters outside tests. |
 | `JWT_EXPIRES_IN` | JWT expiry, e.g. `7d`. |
 | `CLIENT_ORIGIN` | Allowed frontend origin for CORS. |
-| `TRUST_PROXY_HOPS` | Number of trusted proxy hops; defaults to `0` in code. |
+| `TRUST_PROXY_HOPS` | Non-production trusted proxy hop count; defaults to `0`. Production sets Express trust proxy to one hop. |
 | `AUTH_RATE_LIMIT_WINDOW_MS` | Login/register limiter window in milliseconds. |
 | `AUTH_RATE_LIMIT_MAX` | Login/register requests allowed per IP per window. |
 | `API_RATE_LIMIT_WINDOW_MS` | General API limiter window in milliseconds. |
@@ -359,7 +359,29 @@ AI helped summarize the existing architecture and test results. The risk is that
 
 ## Deployment
 
-Not deployed. The API defaults to port `5000`; the Vite development server is configured for port `5174`. Deployment requires MongoDB, a strong `JWT_SECRET`, `CLIENT_ORIGIN`, and the other backend environment values documented above. Seed an administrator using `ADMIN_EMAIL` and `ADMIN_PASSWORD` with `npm run seed:admin`.
+**Live URL:** `<not-deployed>` (placeholder; this repository has no deployed URL).
+
+The configuration supports a Render-hosted API, a Vercel-hosted Vite frontend, and MongoDB Atlas. These are deployment instructions, not a claim that the application is currently deployed.
+
+1. **MongoDB Atlas:** create a database and database user, then configure Atlas network access so the Render service can reach the cluster. Copy the generated connection URI for `MONGO_URI`; keep the password in the hosting provider's environment settings.
+2. **Render API:** create a web service from the repository with backend root directory `backend/`. Install/build using `npm ci --include=dev && npm run build` so TypeScript is available during compilation; set the start command to `npm start`. Configure the environment variables in the table below. Render supplies `PORT`; the server listens on that value. The API exposes `/api/health` for health checks.
+3. **Vercel frontend:** create a project using root directory `backend/frontend/`, build command `npm run build`, and output directory `dist`. `vercel.json` rewrites application paths to the SPA entry point. Set `VITE_API_URL` to the deployed API base URL ending in `/api`.
+4. Set backend `CLIENT_ORIGIN` to the deployed Vercel origin (scheme and hostname, without the `/api` path). Seed the administrator after the backend has its environment variables and MongoDB connection configured: run `npm run seed:admin` from the backend service context with `ADMIN_EMAIL` and `ADMIN_PASSWORD` present.
+
+| Variable | Provider | Value |
+|---|---|---|
+| `PORT` | Render | Supplied by Render; the server reads it. |
+| `NODE_ENV` | Render | `production`. |
+| `MONGO_URI` | Render | Atlas connection URI. |
+| `JWT_SECRET` | Render | Unique random secret, at least 32 characters. |
+| `JWT_EXPIRES_IN` | Render | Token lifetime, for example `7d`. |
+| `CLIENT_ORIGIN` | Render | Deployed Vercel frontend origin. |
+| `AUTH_RATE_LIMIT_WINDOW_MS`, `AUTH_RATE_LIMIT_MAX` | Render | Optional auth limit configuration; defaults are 900000 ms and 10 requests. |
+| `API_RATE_LIMIT_WINDOW_MS`, `API_RATE_LIMIT_MAX` | Render | Optional general API limit configuration; defaults are 900000 ms and 1000 requests. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Render | Seed administrator credentials; use a strong unique password. |
+| `VITE_API_URL` | Vercel | Deployed backend base URL ending in `/api`. |
+
+`TRUST_PROXY_HOPS` remains configurable outside production; in production the app sets Express `trust proxy` to one hop for the hosting proxy. Set up a post-deploy health check against `/api/health`. If the selected hosting plan sleeps inactive services, its first request after sleep may be delayed while the service starts.
 
 ## Project structure for reviewers
 
