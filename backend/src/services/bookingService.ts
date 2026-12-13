@@ -42,7 +42,7 @@ export const createBooking = async (eventId: string, userId: string, tickets: nu
       seatsAvailable: { $gte: tickets },
     },
     { $inc: { seatsAvailable: -tickets } },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   // 2. If reservation failed, work out why
@@ -134,7 +134,7 @@ export const cancelBooking = async (bookingId: string, userId: string) => {
   const updatedBooking = await Booking.findOneAndUpdate(
     { _id: bookingId, user: userId, status: 'confirmed' },
     { status: 'cancelled', cancelledAt: now },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   if (!updatedBooking) {

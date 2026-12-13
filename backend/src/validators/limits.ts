@@ -1,0 +1,9 @@
+export const MAX_EVENT_SEATS = 1_000_000;
+export const MAX_TICKETS_PER_BOOKING = 1_000;
+export const MAX_EVENT_PRICE = 1_000_000_000;
+export const MAX_EVENT_RESULTS = 100;
+export const MAX_NAME_LENGTH = 100;
+export const MAX_VENUE_LENGTH = 200;
+export const MAX_EVENT_CODE_LENGTH = 50;
+export const MAX_EMAIL_LENGTH = 254;
+export const MAX_PASSWORD_LENGTH = 128;

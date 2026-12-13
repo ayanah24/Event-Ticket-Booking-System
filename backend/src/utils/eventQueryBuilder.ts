@@ -1,11 +1,10 @@
-import { FilterQuery } from 'mongoose';
 import { Event } from '../models/Event';
 import { SearchEventsQuery } from '../validators/eventValidator';
 
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-export const buildEventSearchFilter = (query: SearchEventsQuery): FilterQuery<typeof Event> => {
-  const filter: FilterQuery<typeof Event> = { dateTime: { $gt: new Date() } };
+export const buildEventSearchFilter = (query: SearchEventsQuery) => {
+  const filter: Record<string, any> = { dateTime: { $gt: new Date() } };
   if (query.name) filter.name = { $regex: escapeRegex(query.name), $options: 'i' };
   if (query.venue) filter.venue = { $regex: escapeRegex(query.venue), $options: 'i' };
   if (query.category) filter.category = query.category;

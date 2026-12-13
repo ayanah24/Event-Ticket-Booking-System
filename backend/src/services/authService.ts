@@ -3,6 +3,9 @@ import bcrypt from 'bcrypt';
 import * as jwtUtils from '../utils/jwt';
 import { AppError } from '../utils/AppError';
 
+// A fixed cost hash keeps unknown-email login attempts close in cost to password checks.
+const DUMMY_PASSWORD_HASH = bcrypt.hashSync('not-a-real-user-password', 10);
+
 /**
  * Creates a new user in the database.
  * Hashes the user password using bcrypt.
@@ -45,6 +48,7 @@ export const createUser = async (userData: any) => {
 export const authenticateUser = async (email: string, password: string) => {
   const user = await User.findOne({ email: email.toLowerCase() });
   if (!user) {
+    await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
     throw new AppError('Invalid credentials', 401);
   }
 

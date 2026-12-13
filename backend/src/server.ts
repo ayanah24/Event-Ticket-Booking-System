@@ -1,8 +1,6 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import mongoose from 'mongoose';
 import app from './app';
-
-dotenv.config();
 
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/event-ticket-booking';
@@ -15,5 +13,6 @@ mongoose.connect(MONGO_URI)
     });
   })
   .catch((error) => {
-    console.error('MongoDB connection error:', error);
+    const errorName = error instanceof Error ? error.name : 'UnknownError';
+    console.error(`MongoDB connection failed (${errorName})`);
   });

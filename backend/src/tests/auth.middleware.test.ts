@@ -53,7 +53,7 @@ describe('Auth Middleware', () => {
     it('should return 401 when token is expired', async () => {
       const expiredToken = jwt.sign(
         { id: regularUser._id.toString(), role: regularUser.role },
-        process.env.JWT_SECRET || 'supersecretkeychangeinproduction',
+        process.env.JWT_SECRET!,
         { expiresIn: '-1s' }
       );
 

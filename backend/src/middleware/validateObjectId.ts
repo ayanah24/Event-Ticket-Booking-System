@@ -1,9 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
-import { validateObjectId as isValidObjectId } from '../utils/validateObjectId';
+import { objectIdParamsSchema } from '../validators/objectIdValidator';
 
 export const validateObjectId = (req: Request, _res: Response, next: NextFunction): void => {
   try {
-    isValidObjectId(req.params.id);
+    objectIdParamsSchema.parse(req.params);
     next();
   } catch (error) {
     next(error);

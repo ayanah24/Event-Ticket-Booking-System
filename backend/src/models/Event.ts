@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { MAX_EVENT_PRICE, MAX_EVENT_SEATS } from '../validators/limits';
 
 const eventSchema = new mongoose.Schema(
   {
@@ -33,11 +34,13 @@ const eventSchema = new mongoose.Schema(
       type: Number,
       required: true,
       min: 0,
+      max: MAX_EVENT_PRICE,
     },
     seatsAvailable: {
       type: Number,
       required: true,
       min: 0,
+      max: MAX_EVENT_SEATS,
       validate: {
         validator: Number.isInteger,
         message: '{VALUE} is not an integer value',
